@@ -497,6 +497,12 @@ paper.view.autoUpdate = false;
 
 (async () => {
 
+// Clipper cold-start fix: the very first boolean op returns empty if it runs
+// before paper.js has yielded/rendered once, which would drop layer 0. Yield
+// once here so the first real op (drawFrame for z=0) isn't the cold one.
+paper.view.update();
+await new Promise(resolve => setTimeout(resolve, 0));
+
 //---- Draw the Layers
 
 
