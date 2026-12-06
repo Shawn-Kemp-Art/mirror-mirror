@@ -1093,7 +1093,7 @@ function hanger (z){
     // Mounting holes, counted from the back layer (z = 0).
     // Sizes are physical diameters in mm and stay the same at every print size.
     var smallHoleMM = 10, smallHoleLayers = 2; // back layers: small holes
-    var largeHoleMM = 26, largeHoleLayers = 3; // next layers: large holes, then none
+    var largeHoleMM = 24, largeHoleLayers = 3; // next layers: large holes, then none
     if (scale <= 0 || z >= stacks-1 || z >= smallHoleLayers + largeHoleLayers) return;
     var unitsPerMM = 100/25.4*ratio; // 100 units = 1 inch at 8x10
     var r = (z < smallHoleLayers ? smallHoleMM : largeHoleMM)/2*unitsPerMM;
