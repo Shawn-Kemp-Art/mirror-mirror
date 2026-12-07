@@ -1090,22 +1090,25 @@ function signature(z){
 }
 
 function hanger (z){
-    if (z < stacks-2 && scale>0){
-        var r = 30*ratio;
-        rt = 19*ratio;
-        if (z<3){r = 19*ratio}
-        layerEtch = new Path.Rectangle(new Point(framewidth/2, framewidth),new Size(r*2, r*3), r)
-        layerEtch.position = new Point(framewidth/2,framewidth);   
-        cut(z,layerEtch)
+    // Mounting holes, counted from the back layer (z = 0).
+    // Sizes are physical diameters in mm and stay the same at every print size.
+    var smallHoleMM = 7, smallHoleLayers = 3;  // back layers: small holes
+    var largeHoleMM = 12, largeHoleLayers = 1; // next layers: large holes, then none
+    if (scale <= 0 || z >= stacks-1 || z >= smallHoleLayers + largeHoleLayers) return;
+    var unitsPerMM = 100/25.4*ratio; // 100 units = 1 inch at 8x10
+    var r = (z < smallHoleLayers ? smallHoleMM : largeHoleMM)/2*unitsPerMM;
 
-        layerEtch = new Path.Rectangle(new Point(wide-framewidth/2, framewidth),new Size(r*2, r*3), r)
-        layerEtch.position = new Point(wide-framewidth/2,framewidth);   
-        cut(z,layerEtch)
+    // Side holes: circles
+    layerEtch = new Path.Circle(new Point(framewidth/2, framewidth), r)
+    cut(z,layerEtch)
 
-        layerEtch = new Path.Rectangle(new Point(wide/2, framewidth/2),new Size(r*4, r*2), r)
-        layerEtch.position = new Point(wide/2,framewidth/2);   
-        cut(z,layerEtch)
-    }
+    layerEtch = new Path.Circle(new Point(wide-framewidth/2, framewidth), r)
+    cut(z,layerEtch)
+
+    // Center hole: rounded slot, twice as wide as it is tall
+    layerEtch = new Path.Rectangle(new Point(wide/2, framewidth/2),new Size(r*4, r*2), r)
+    layerEtch.position = new Point(wide/2,framewidth/2);   
+    cut(z,layerEtch)
 }
 
 
